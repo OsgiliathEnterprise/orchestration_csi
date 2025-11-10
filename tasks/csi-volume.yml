@@ -44,7 +44,7 @@
             namespace: hostpath-provisioner
           - path: deploy/storageclass-wffc-csi.yaml
             namespace: hostpath-provisioner
-          #- path: deploy/storageclass-wffc.yaml
+          # - path: deploy/storageclass-wffc.yaml
           #  namespace: hostpath-provisioner
 
 - name: Csi-volume | create temp directory to host template

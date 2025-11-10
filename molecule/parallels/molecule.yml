@@ -5,13 +5,25 @@ dependency:
   options:
     role-file: ${REQUIREMENTS_PATH:-requirements-standalone.yml}
     requirements-file: requirements-collections.yml
+    force: true
 driver:
   name: vagrant
   provider:
     name: parallels
 platforms:
+  - name: idm.osgiliath.test
+    box: ${TESTBOX:-bento/fedora-42}
+    provider_options:
+      cpus: 2
+      memory: 5120
+    interfaces:
+      - type: dhcp
+        auto_config: true
+        network_name: private_network
+    groups:
+      - ipaservers
   - name: master.osgiliath.test
-    box: ${TESTBOX:-bento/fedora-38-arm64}
+    box: ${TESTBOX:-bento/fedora-42}
     provider_options:
       cpus: 2
       memory: 5120
@@ -24,19 +36,8 @@ platforms:
     groups:
       - kube_master
       - ipaclients
-  - name: ipa.osgiliath.test
-    box: ${TESTBOX:-bento/fedora-38-arm64}
-    provider_options:
-      cpus: 2
-      memory: 5120
-    interfaces:
-      - type: dhcp
-        auto_config: true
-        network_name: private_network
-    groups:
-      - ipaservers
   - name: node1.osgiliath.test
-    box: ${TESTBOX:-bento/fedora-38-arm64}
+    box: ${TESTBOX:-bento/fedora-42}
     provider_options:
       cpus: 2
       memory: 5120

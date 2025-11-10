@@ -18,7 +18,7 @@
 - name: Nfs provisioner | retrieve nfs host
   ansible.builtin.debug:
     msg: "{{ nfs_mountpoint.host }}"
-  register: orchestration_csi_nfs_server_ip
+  register: orchestration_csi_nfs_server_host
 
 - name: Nfs provisioner | retrieve nfs mountpoint
   ansible.builtin.debug:
@@ -27,7 +27,7 @@
 
 - name: Nfs provisioner | debug values that are used to create the nfs provisioner
   ansible.builtin.debug:
-    msg: " hostname: {{ orchestration_csi_nfs_server_ip.msg }} path: {{ orchestration_csi_nfs_server_path.msg }}"
+    msg: " hostname: {{ orchestration_csi_nfs_server_host.msg }} path: {{ orchestration_csi_nfs_server_path.msg }}"
 
 - name: Nfs provisioner | Instantiate helm value NFS information
   ansible.builtin.template:
@@ -35,7 +35,7 @@
     dest: "{{ orchestration_csi_subdir_provisioner_tempdir.path }}/nfs-subdir-values.yml"
     owner: root
     group: root
-    mode: 0644
+    mode: "0644"
   delegate_to: "{{ groups['kube_master'][0] }}"
   become: true
 

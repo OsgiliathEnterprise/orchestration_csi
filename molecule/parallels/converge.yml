@@ -3,9 +3,10 @@
   hosts:
     - all
   vars:
-    kube_firewall_zone: 'public'
+    kube_firewall_zone: 'internal'
     preferred_nic: "eth1"
     idm_preferred_nic: "eth1"
+    master_preferred_nic: "eth1"
     standalone_role: False
     reset_kube: True
 #    preferred_nic: "eth1"
