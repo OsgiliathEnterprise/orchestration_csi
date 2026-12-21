@@ -4,11 +4,13 @@
     - all
   vars:
     secure_logs: False
-    kube_firewall_zone: 'internal'
-    preferred_nic: "eth1"
-    idm_preferred_nic: "eth1"
-    master_preferred_nic: "eth1"
     standalone_role: False
+    skip_hostname_assert: True
+    skip_nameserver_assert: True
+    kube_firewall_zone: 'internal'
+    preferred_nic: "ens7"
+    idm_preferred_nic: "ens7"
+    master_preferred_nic: "ens7"
     reset_kube: True
     nfs_mountpoints: # Mountpoints should be configured by the tcharl.ansible_volume (nfs mounts) on the server and client side to be mounted on each node before kubernetes comes in
       - host: master.osgiliath.test
